@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RUSZ PAYMENT</title>
+    <style>
+        body, html {
+            margin: 0; padding: 0;
+            font-family: 'Arial', sans-serif;
+            height: 100vh; width: 100%;
+            overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        
+        .fixed-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('background.jpg'); 
+            
+            background-size: cover;
+            background-position: center;
+            filter: blur(12px); 
+            transform: scale(1.1);
+            z-index: -2;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(74, 20, 140, 0.4); 
+            z-index: -1;
+        }
+
+        
+        #page1 { width: 100%; max-width: 400px; text-align: center; color: white; z-index: 1; }
+        
+        .profile-img {
+            width: 110px; height: 110px; border-radius: 50%;
+            border: 3px solid #e1bee7; object-fit: cover;
+            content: url('rusz.jpg');
+           
+        }
+
+        .loading-container {
+            border: 1.5px solid #ba68c8;
+            border-radius: 20px; padding: 15px; margin: 20px 0;
+            background: rgba(49, 27, 146, 0.5);
+        }
+
+        .bar-bg {
+            width: 80%; height: 8px; background: rgba(225, 190, 231, 0.3);
+            border-radius: 10px; margin: 15px auto; overflow: hidden;
+        }
+
+        #bar-fill { width: 0%; height: 100%; background: #ea80fc; }
+
+        .btn-lihat {
+            background: #f3e5f5; color: #4a148c;
+            padding: 12px 35px; border-radius: 25px;
+            border: none; font-weight: bold; cursor: pointer;
+            display: none; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        
+        #page2 {
+            display: none; width: 100%; height: 100vh;
+            padding: 20px; box-sizing: border-box;
+            text-align: center; overflow-y: auto; z-index: 1;
+        }
+
+        .payment-title { color: #f3e5f5; font-weight: 900; margin-top: 10px; text-shadow: 1px 1px 5px rgba(0,0,0,0.5); }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95); 
+            border-radius: 30px;
+            padding: 20px; margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            display: flex; flex-direction: column; align-items: center;
+            border: 1px solid #ce93d8;
+        }
+
+        .card h3 { color: #4a148c; margin: 10px 0; }
+
+        .icon-pay { 
+            width: 60px; height: 60px; 
+            border-radius: 15px; 
+            margin-bottom: 10px; 
+            border: 2px solid #ba68c8;
+            object-fit: cover;
+        }
+        
+        .info-box {
+            border: 2px solid #f3e5f5; border-radius: 25px;
+            padding: 12px; width: 90%; margin: 15px 0; 
+            font-weight: bold; font-size: 1.1rem; color: #6a1b9a;
+            background: #f3e5f5;
+        }
+
+        .badge-an {
+            background: #f3e5f5; padding: 5px 15px; 
+            border-radius: 15px; color: #7b1fa2; font-size: 0.9rem;
+        }
+
+        .btn-purple {
+            background: #6a1b9a; color: white;
+            width: 100%; padding: 12px; border-radius: 25px;
+            border: none; font-weight: bold; cursor: pointer;
+        }
+
+        
+        .modal {
+            display: none; position: fixed; z-index: 100;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+
+        .modal-content {
+            width: 85%; max-width: 400px; border-radius: 20px;
+            border: 5px solid #ea80fc;
+        }
+
+        .close-btn {
+            color: white; font-size: 18px; font-weight: bold;
+            margin-top: 25px; cursor: pointer;
+            background: #8e24aa; padding: 10px 30px; border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fixed-bg"></div>
+    <div class="overlay"></div>
+
+    <div id="page1">
+        <img src="" class="profile-img">
+        <h1 style="margin-top: 15px;">RUSZ JB</h1>
+        <div class="loading-container"><p id="status">Memuat...</p></div>
+        <div class="bar-bg"><div id="bar-fill"></div></div>
+        <p id="percent">0%</p>
+        <button class="btn-lihat" id="btnGo" onclick="bukaHalaman()">LIHAT PAYMENT</button>
+    </div>
+
+    <div id="page2">
+        <h2 class="payment-title">RUSZ JB ALL PAYMENT</h2>
+        <p style="color: #f3e5f5;">Pilih metode pembayaran yang tersedia</p>
+
+        <div class="card">
+            <img src="dana.jpg" class="icon-pay">
+            <h3>DANA</h3>
+            <span class="badge-an">a/n Frezxx</span>
+            <div class="info-box">📞 0812 6030 0250</div>
+            <button class="btn-purple">👁️ Tampilkan</button>
+        </div>
+
+        <div class="card">
+            <img src="gopay.jpg" class="icon-pay">
+            <h3>GOPAY</h3>
+            <span class="badge-an">a/n ruszxx</span>
+            <div class="info-box">📞 0881 4502 802</div>
+            <button class="btn-purple">👁️ Tampilkan</button>
+        </div>
+
+        <div class="card">
+            <img src="logo_qris.jpg" class="icon-pay"> 
+            <h3>QRIS</h3>
+            <div style="height: 10px;"></div>
+            <button class="btn-purple" onclick="perbesarQRIS()">🔳 Tampilkan QRIS</button>
+        </div>
+        
+        <p style="font-size: 11px; color: #f3e5f5; margin: 30px 0; font-weight: bold;">developer Rusz Jb 2026</p>
+    </div>
+
+    <div id="qrisModal" class="modal">
+        <img src="qris.jpg" class="modal-content">
+        <div class="close-btn" onclick="tutupQRIS()">TUTUP</div>
+    </div>
+
+    <script>
+        let p = 0;
+        let bar = document.getElementById('bar-fill');
+        let pct = document.getElementById('percent');
+        let status = document.getElementById('status');
+        let btn = document.getElementById('btnGo');
+
+        let load = setInterval(() => {
+            p++;
+            bar.style.width = p + '%';
+            pct.innerText = p + '%';
+            if(p == 30) status.innerText = "Selamat Datang";
+            if(p == 70) status.innerText = "Selamat Datang Di Payment RuszJb";
+            if(p >= 100) { clearInterval(load); btn.style.display = 'inline-block'; }
+        }, 40);
+
+        function bukaHalaman() {
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+        }
+
+        function perbesarQRIS() {
+            document.getElementById('qrisModal').style.display = 'flex';
+        }
+
+        function tutupQRIS() {
+            document.getElementById('qrisModal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
